@@ -8,3 +8,8 @@ node_modules
 next-env.d.ts
 
 gap-report.json
+
+# macOS and tooling
+.DS_Store
+AGENTS.md
+!.env.example

@@ -35,7 +35,7 @@ export type FetchOpts = { fetchImpl?: typeof fetch };
 const POLY = "https://gamma-api.polymarket.com";
 const KALSHI = process.env.KALSHI_API_BASE?.trim() || "https://api.elections.kalshi.com/trade-api/v2";
 
-const userAgent = () => process.env.SOURCE_USER_AGENT?.trim() || "market-vs-main-street/0.1 (+https://github.com/flashpoint-ai/mcp-examples)";
+const userAgent = () => process.env.SOURCE_USER_AGENT?.trim() || "market-vs-main-street/0.1 (+https://github.com/flashpoint-ai/market-vs-main-street)";
 
 async function getJson(url: string, opts: FetchOpts): Promise<unknown> {
   const res = await (opts.fetchImpl ?? fetch)(url, { headers: { accept: "application/json", "user-agent": userAgent() } });
