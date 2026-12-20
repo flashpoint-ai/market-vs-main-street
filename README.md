@@ -40,6 +40,8 @@ A market price tells you what traders think. It doesn't tell you what customers,
 You need Node.js 20 or newer.
 
 ```bash
+git clone https://github.com/flashpoint-ai/market-vs-main-street.git
+cd market-vs-main-street
 npm install
 npm run dev       # the web app at http://localhost:3000
 npm run gap       # the same comparison in your terminal
