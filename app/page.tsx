@@ -5,6 +5,7 @@ import { SAMPLE_MARKETS } from "@/data/markets";
 import type { Market, MarketSource } from "@/lib/markets";
 import type { GapReport, PollStep, StepResult } from "@/lib/poll";
 import { GapView, OddsCard } from "./gap-view";
+import { Credits, FlashpointMark } from "./credits";
 
 const SAMPLE_LABELS: Record<string, string> = {
   "sample-gas": "Gas above $3.50?",
@@ -47,7 +48,7 @@ export default function Home() {
   const jump = (el: HTMLElement | null) => {
     if (!el) return;
     const offset = (barRef.current?.offsetHeight ?? 0) + 24;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "auto" });
   };
 
   useEffect(() => {
@@ -140,7 +141,7 @@ export default function Home() {
     <main>
       <nav className="kit-bar" ref={barRef}>
         <div className="kit-brand">
-          <span className="kit-dot" aria-hidden />
+          <FlashpointMark />
           Market vs Main Street
         </div>
         <ol className="kit-jump" aria-label="Jump to a section">
@@ -275,6 +276,7 @@ npm run gap -- --source polymarket --id <market link or slug> --audience "US adu
       <footer>
         Built on the <a href="https://docs.flashpoint.ai">Flashpoint MCP</a>. Odds from the public Polymarket and Kalshi APIs. Not financial advice, and not a trading tool: the
         point is what people believe and why. Demo mode uses made-up markets and answers and spends nothing. Live mode never confirms a quote or recruits real people for you.
+        <Credits repo="market-vs-main-street" />
       </footer>
       </section>
     </main>

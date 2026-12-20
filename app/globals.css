@@ -227,7 +227,7 @@ table.mini tr:last-child td { border-bottom: 0; }
 .bet-yes { background: var(--ok); color: #fff; }
 .bet-no { background: var(--bad); color: #fff; }
 .bet-none { background: var(--card); color: var(--muted); }
-.market-pick { display: grid; grid-template-columns: 200px 1fr auto; gap: var(--s3); align-items: end; }
+.market-pick { margin-top: var(--s4); display: grid; grid-template-columns: 200px 1fr auto; gap: var(--s3); align-items: end; }
 .market-pick label { margin: 0; }
 @media (max-width: 720px) {
   .scale-row { grid-template-columns: 1fr 70px; }
