@@ -188,7 +188,7 @@ export async function runStep(step: PollStep, input: PollInput): Promise<StepRes
   const tool = TOOL_FOR[step];
   const args: Record<string, unknown> =
     tool === "panel"
-      ? { action: "create_and_run", name: "Market vs Main Street synthetic panel", num_respondents: Math.min(200, input.syntheticSize ?? 150), research_objective: brief, survey_id: input.surveyId }
+      ? { action: "synth_create_and_run", name: "Market vs Main Street synthetic panel", num_respondents: Math.min(200, input.syntheticSize ?? 150), research_objective: brief, survey_id: input.surveyId }
       : { brief, ...(input.conversationId ? { conversation_id: input.conversationId } : {}), ...(input.surveyId ? { survey_id: input.surveyId } : {}) };
 
   const res = await client.callTool(tool, args);

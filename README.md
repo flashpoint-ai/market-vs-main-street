@@ -128,7 +128,7 @@ scripts/self-test.ts     npm test
 
 ## Known gaps
 
-- The `panel` argument names (`action: "create_and_run"`, `size`, `survey_id`) come from the docs, not a live run yet. Check the MCP's `tools/list` before your first live run.
+- The `panel` argument names (`action: "synth_create_and_run"`, `name`, `num_respondents`, `research_objective`, `survey_id`; the action was called `synth_create_and_run` before Dec 2026) come from the docs, not a live run yet. Check the MCP's `tools/list` before your first live run.
 - Prediction markets are not available everywhere. Reading public odds is fine; this app never places a trade.
 - Kalshi volume is in contracts, Polymarket volume in USD.
 

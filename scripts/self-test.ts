@@ -7,6 +7,7 @@ process.env.MOCK_DELAY_MS = "0";
 import { fetchKalshi, fetchPolymarket, getMarket, guessSource, polymarketSlug } from "../lib/markets";
 import { buildBrief, compare, computeGap, extractPoll } from "../lib/poll";
 import { SAMPLE_MARKETS } from "../data/markets";
+import { checkPanelArgs } from "../lib/mock";
 
 let failures = 0;
 const check = (ok: boolean, msg: string) => {
@@ -102,6 +103,15 @@ check(/DRAFT/.test(design) && /never show respondents any odds/.test(design), "d
 check(!design.includes(`${SAMPLE_MARKETS[0].yesPct}%`), "the market's number is not in the survey brief");
 const real = buildBrief("real", input);
 check(/QUOTE ONLY/.test(real) && /Do NOT confirm/.test(real), "real-people step is quote only");
+
+
+// Panel actions were renamed (create_and_run -> synth_create_and_run, Dec 2026).
+let oldNameRejected = false;
+try { checkPanelArgs({ action: "create_and_run", name: "x", num_respondents: 10, research_objective: "x" }); } catch { oldNameRejected = true; }
+check(oldNameRejected, "panel rejects the old create_and_run action name");
+let newNameOk = true;
+try { checkPanelArgs({ action: "synth_create_and_run", name: "x", num_respondents: 10, research_objective: "x", survey_id: "s" }); } catch { newNameOk = false; }
+check(newNameOk, "panel accepts synth_create_and_run");
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);
