@@ -3,7 +3,7 @@
 **Live demo:** [market-vs-main-street.vercel.app](https://market-vs-main-street.vercel.app) (demo mode, made-up data, no spend)
 
 <!-- tagline:start (edit docs/tagline.md in flashpoint-ai/mcp-examples) -->
-**[Flashpoint MCP](https://docs.flashpoint.ai):** Run surveys and real or synthetic respondent panels from any AI agent, with pay-per-call USDC.
+**[Flashpoint MCP](https://docs.flashpoint.ai):** Survey real people from any AI agent, and pay per call in USDC.
 
 ```bash
 claude mcp add --transport http flashpoint https://api.flashpoint.ai/mcp
@@ -15,6 +15,8 @@ claude mcp add --transport http flashpoint https://api.flashpoint.ai/mcp
 Reading odds is free. Flashpoint is only called when you ask Main Street.
 
 It opens in **demo mode**: made-up markets and answers, no wallet, no network calls, no spend. Pick **Polymarket** or **Kalshi** as the source to pull real odds (still no spend).
+
+![A made-up market at 34% next to people at 57%, broken down by group](docs/screenshot.png)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fflashpoint-ai%2Fmarket-vs-main-street&project-name=market-vs-main-street&repository-name=market-vs-main-street)
 
