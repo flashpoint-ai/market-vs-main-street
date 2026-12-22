@@ -4,7 +4,7 @@ import { cleanReply } from "./reply";
 //   design    -> tool_survey drafts a short survey. People never see the market odds. Draft only.
 //   synthetic -> panel runs AI personas matching the audience through it. An early read.
 //   results   -> tool_survey returns what people expect, and why, as JSON (see PollResult)
-//   real      -> tool_survey QUOTE to ask real people. Quote only. Nothing is charged.
+//   real      -> tool_survey QUOTE to ask real people. Quote only. The call costs 0.50 USDC. Nobody is recruited.
 //
 // The gap itself (Main Street minus the market) is computed here in code, not by the model.
 // Live cost (public wallet prices): 0.50 + up to 0.60 + 0.50 = about 1.60 USDC per market,
