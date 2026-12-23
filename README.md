@@ -1,45 +1,48 @@
 # Market vs Main Street
 
-**Live demo:** [market-vs-main-street.vercel.app](https://market-vs-main-street.vercel.app) (demo mode, made-up data, no spend)
+**See where the odds and real people disagree, and why.**
 
-<!-- tagline:start (edit docs/tagline.md in flashpoint-ai/mcp-examples) -->
-**[Flashpoint MCP](https://docs.flashpoint.ai):** Survey real people from any AI agent, and pay per call in USDC.
+**[Try the live demo](https://market-vs-main-street.vercel.app)** (made-up data, no keys, no spend)
 
-```bash
-claude mcp add --transport http flashpoint https://api.flashpoint.ai/mcp
-```
-<!-- tagline:end -->
+## The problem
 
-**Traders put a price on what will happen. Real people tell you what they expect, and why. The gap is the story.** Market vs Main Street pulls live odds from a prediction market (Polymarket or Kalshi), then asks people who match your audience the same question through the [Flashpoint MCP](https://docs.flashpoint.ai), and shows where they disagree.
+A prediction market gives you a number: 34%. It doesn't tell you what your customers expect, or why. If you're writing about it, planning around it or building on it, you have half the story, and it's the half everyone else has too.
 
-Reading odds is free. Flashpoint is only called when you ask Main Street.
+## A better way
 
-It opens in **demo mode**: made-up markets and answers, no wallet, no network calls, no spend. Pick **Polymarket** or **Kalshi** as the source to pull real odds (still no spend).
+You have both numbers side by side: what traders think, and what drivers, voters or your own customers think. You know which group disagrees most and what they're seeing that traders aren't. The gap is the story.
 
-![A made-up market at 34% next to people at 57%, broken down by group](docs/screenshot.png)
+## How Market vs Main Street gets you there
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fflashpoint-ai%2Fmarket-vs-main-street&project-name=market-vs-main-street&repository-name=market-vs-main-street)
+1. **Pull live odds** from Polymarket or Kalshi. Free, no key.
+2. **Ask people the same question.** They never see the odds. AI personas answer first, as a dry run. Then you get a quote to ask real people. You approve it before anything is spent on them.
+3. **See the gap.** It's plain subtraction, split by group, with the reasons on each side.
 
-> The three sample markets and their odds are made up. **Not financial advice, and not a trading tool.** The point is what people believe and why.
+## Example output
 
----
+**This is the demo, with made-up data.** The market, the odds and the answers are fictional. No real people were asked.
 
-## Why this is useful
+| | Chance it happens | Gap |
+| --- | --- | --- |
+| The market | 34% | |
+| Everyone asked | 57% | +23 points |
+| People who drive 100+ miles a week | 66% | +32 points |
+| West Coast | 78% | +44 points |
 
-A market price tells you what traders think. It doesn't tell you what customers, voters, drivers or developers expect, or why. That gap matters if you:
+![Demo: a made-up market at 34% next to people at 57%, broken down by group](docs/screenshot.png)
 
-- write about a forecast and want the human side ("traders say 34%, drivers say 57%, here's why"),
-- plan around an event and need to know what your own customers expect, not just the odds,
-- build an agent that watches markets and wants a reason, not just a number.
+**Not financial advice, and not a trading tool.** The point is what people believe and why.
 
-## Deploy in one click
+## Next steps
 
-1. Click **Deploy with Vercel** above.
-2. Pick a name and click **Deploy**. You don't need to set any variables.
-3. Open your new URL and click **Run the whole demo**.
+### What works now, and what needs a key
 
+| | What you get | What you need |
+| --- | --- | --- |
+| **Now** | Live odds for any Polymarket or Kalshi market, a survey ready to run, and a demo with made-up answers | Nothing. No key at all |
+| **Ask people** | What people expect, why, and the gap to the odds | A [Flashpoint](https://docs.flashpoint.ai) wallet with a little USDC, and `FLASHPOINT_MODE=live`. About 1.60 USDC a market. Real people cost extra, at a price you approve first |
 
-## Run it on your computer
+### Run it on your computer
 
 You need Node.js 20 or newer.
 
@@ -51,6 +54,28 @@ npm run dev       # the web app at http://localhost:3000
 npm run gap       # the same comparison in your terminal
 npm test          # odds parsers, gap math and the Flashpoint flow, no network, no spend
 ```
+
+### Ask real people
+
+Asking costs about 1.60 USDC per market in Flashpoint calls. Real people cost extra, at a price you approve first.
+
+<!-- tagline:start (edit docs/tagline.md in flashpoint-ai/mcp-examples) -->
+**[Flashpoint MCP](https://docs.flashpoint.ai):** Survey real people from any AI agent, and pay per call in USDC.
+
+```bash
+claude mcp add --transport http flashpoint https://api.flashpoint.ai/mcp
+```
+<!-- tagline:end -->
+
+### Deploy in one click
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fflashpoint-ai%2Fmarket-vs-main-street&project-name=market-vs-main-street&repository-name=market-vs-main-street)
+
+1. Click **Deploy with Vercel**.
+2. Pick a name and click **Deploy**. You don't need to set any variables.
+3. Open your new URL and click **Run the whole demo**.
+
+---
 
 ## Use it from an agent
 

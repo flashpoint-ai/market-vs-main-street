@@ -1,5 +1,5 @@
 // Compare a prediction market with what real people expect, from your terminal.
-//   npm run gap                                         sample market, demo answers
+//   npm run gap                                         sample market, demo answers (real odds get you a survey prompt instead)
 //   npm run gap -- --source polymarket --id <link or slug> --audience "..."
 //   npm run gap -- --source kalshi --id <TICKER> --audience "..."
 //   npm run gap -- --odds-only ...                      just read the odds (free)
@@ -42,6 +42,8 @@ if (flag("odds-only")) {
 } else {
   log(`\nAsking Main Street: ${audience}...`);
   result = await compare({ market, audience, syntheticSize: opt("size") ? Number(opt("size")) : undefined });
+  const handoff = result.steps.find((s) => s.handoff)?.handoff;
+  if (handoff) log(`\nThese odds are real, so demo answers would be misleading. Paste this into an agent with the Flashpoint MCP to ask real people:\n\n${handoff}`);
   const r = result.report;
   if (r) {
     log(`\n${r.gap.sentence}`);
@@ -52,7 +54,7 @@ if (flag("odds-only")) {
   }
 }
 
-const out = { market, report: result?.report, costUsdc: result?.costUsdc ?? 0 };
+const out = { market, report: result?.report, surveyPrompt: result?.steps.find((s) => s.handoff)?.handoff, costUsdc: result?.costUsdc ?? 0 };
 writeFileSync("gap-report.json", JSON.stringify(out, null, 2));
 if (json) console.log(JSON.stringify(out, null, 2));
 else log("\nSaved gap-report.json");

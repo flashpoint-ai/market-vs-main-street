@@ -5,7 +5,7 @@ process.env.FLASHPOINT_MODE = "mock";
 process.env.MOCK_DELAY_MS = "0";
 
 import { fetchKalshi, fetchPolymarket, getMarket, guessSource, polymarketSlug } from "../lib/markets";
-import { buildBrief, compare, computeGap, extractPoll } from "../lib/poll";
+import { runStep, buildBrief, compare, computeGap, extractPoll } from "../lib/poll";
 import { SAMPLE_MARKETS } from "../data/markets";
 import { checkPanelArgs } from "../lib/mock";
 
@@ -112,6 +112,12 @@ check(oldNameRejected, "panel rejects the old create_and_run action name");
 let newNameOk = true;
 try { checkPanelArgs({ action: "synth_create_and_run", name: "x", num_respondents: 10, research_objective: "x", survey_id: "s" }); } catch { newNameOk = false; }
 check(newNameOk, "panel accepts synth_create_and_run");
+
+// Real research and no Flashpoint wallet: hand back the survey prompt, never made-up answers.
+for (const step of ["design", "synthetic", "results", "real"] as const) {
+  const h = await runStep(step, { ...input, market: { ...SAMPLE_MARKETS[0], source: "kalshi" }, conversationId: "c", surveyId: "s" });
+  check(!!h.handoff && h.costUsdc === 0, `${step}: survey prompt instead of made-up answers`);
+}
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);

@@ -5,6 +5,7 @@ import { SAMPLE_MARKETS } from "@/data/markets";
 import type { Market, MarketSource } from "@/lib/markets";
 import type { GapReport, PollStep, StepResult } from "@/lib/poll";
 import { GapView, OddsCard } from "./gap-view";
+import { Handoff } from "./handoff";
 import { Credits, FlashpointMark } from "./credits";
 
 const SAMPLE_LABELS: Record<string, string> = {
@@ -121,7 +122,8 @@ export default function Home() {
     let state: Flow = {};
     for (const s of STEPS) {
       const next = await run(s.id, m, state);
-      if (!next) break;
+      // No conversation means the app handed over the survey prompt instead of running it.
+      if (!next?.conversationId) break;
       state = next;
     }
   }
@@ -242,7 +244,8 @@ export default function Home() {
                       {busy === s.id ? "Working..." : r ? "Run again" : s.button}
                     </button>
                   </div>
-                  {r && (
+                  {r?.handoff && <Handoff prompt={r.handoff} />}
+                  {r && !r.handoff && (
                     <details>
                       <summary>Agent reply{r.mode === "live" ? `, ${r.costUsdc.toFixed(2)} USDC` : ""}</summary>
                       <pre>{r.text}</pre>

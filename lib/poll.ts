@@ -10,7 +10,8 @@ import { cleanReply } from "./reply";
 // Live cost (public wallet prices): 0.50 + up to 0.60 + 0.50 = about 1.60 USDC per market,
 // plus 0.50 for the quote. Reading odds is free.
 
-import { getClient, type ToolResult } from "./flashpoint";
+import { getClient, getMode, type ToolResult } from "./flashpoint";
+import { handoffPrompt } from "./handoff";
 import type { Market } from "./markets";
 
 export type PollStep = "design" | "synthetic" | "results" | "real";
@@ -97,6 +98,8 @@ export type StepResult = ToolResult & {
   brief: string;
   mode: "mock" | "live";
   report?: GapReport;
+  /** Set instead of made-up answers when the odds are real and Flashpoint isn't connected. */
+  handoff?: string;
 };
 
 export function buildBrief(step: PollStep, input: PollInput): string {
@@ -183,6 +186,11 @@ export async function runStep(step: PollStep, input: PollInput): Promise<StepRes
   if (!input.audience?.trim()) throw new Error("Say who to ask.");
   if (step !== "design" && !input.conversationId) throw new Error("Run the design step first.");
 
+  if (input.market.source !== "sample" && getMode() === "mock") {
+    const prompt = buildBrief("design", input);
+    return { text: "Survey prompt ready. Nothing was sent.", costUsdc: 0, step, tool: TOOL_FOR[step], brief: prompt, mode: "mock", handoff: handoffPrompt(prompt) };
+  }
+
   const client = await getClient();
   const brief = buildBrief(step, input);
   const tool = TOOL_FOR[step];
@@ -222,6 +230,7 @@ export async function compare(input: PollInput): Promise<{ steps: StepResult[]; 
   for (const step of POLL_STEPS) {
     const r = await runStep(step, state);
     steps.push(r);
+    if (r.handoff) break;
     state = { ...state, conversationId: r.conversationId, surveyId: r.surveyId };
   }
   return {
